@@ -52,7 +52,7 @@
         )
       );
     });
-    const selectedProperty = bukkens.find((bukken) => {
+    const selectedProperty = filteredBukkens.find((bukken) => {
       return(
         bukken.id === selectedId
       );
@@ -64,6 +64,7 @@
           value={area}
           onChange={(event) => {
             setArea(event.target.value);
+            setSelectedId(null);
           }}
         >
           <option value="">すべて</option>
@@ -74,6 +75,7 @@
           value={maxPrice}
           onChange={(event) => {
             setMaxPrice(Number(event.target.value));
+            setSelectedId(null);
           }}
         >
           <option value="80000">80,000円</option>
@@ -104,6 +106,19 @@
   }
 
   function PropertyMap({selectedId, onSelect, properties, selectedProperty}: PropertyMapProps){
+    useEffect(() => {
+      if(selectedProperty){
+        console.log(
+          "地図を移動します",
+          "緯度：",
+          selectedProperty.lat,
+          "経度：",
+          selectedProperty.lng
+        )
+      } else {
+        console.log("選択物件がありません");
+      };
+    }, [selectedProperty]);
     const centerLat = selectedProperty
       ? selectedProperty.lat
       : properties[0]
@@ -236,6 +251,7 @@
       </div>
     );
   }
+
 
 
 
